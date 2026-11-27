@@ -1,0 +1,29 @@
+# Secrets & credentials
+secrets/
+.env
+*.p8
+*.pem
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.Python
+
+# dbt
+customer360/target/
+customer360/dbt_packages/
+customer360/logs/
+customer360/profiles.yml
+
+# Logs
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

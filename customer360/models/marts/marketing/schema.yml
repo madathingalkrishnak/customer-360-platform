@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: customer_360_unified
+    description: "The Customer 360 view — one wide row per customer with all metrics"
+    columns:
+      - name: customer_key
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_segment
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Champions', 'Loyal', 'New Customers', 'At Risk',
+                       'Cant Lose Them', 'Lost', 'Other']
+
+      - name: lifetime_revenue
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: true

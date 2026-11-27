@@ -1,0 +1,19 @@
+USE WAREHOUSE C360_WH;
+
+-- Check row count
+SELECT COUNT(*) FROM RAW_CUSTOMER360.CLICKSTREAM.RAW_EVENTS;
+
+-- See the table structure the streaming connector created
+DESCRIBE TABLE RAW_CUSTOMER360.CLICKSTREAM.RAW_EVENTS;
+
+-- Peek at actual data
+SELECT * FROM RAW_CUSTOMER360.CLICKSTREAM.RAW_EVENTS LIMIT 3;
+
+-- See all tables across all schemas in the raw database
+SHOW TABLES IN DATABASE RAW_CUSTOMER360;
+
+-- Check the structure of the auto-created tables
+DESCRIBE TABLE RAW_CUSTOMER360.PUBLIC."CLICKSTREAM.RAW_EVENTS";
+
+-- Peek at the data
+SELECT * FROM RAW_CUSTOMER360.PUBLIC."CLICKSTREAM.RAW_EVENTS" LIMIT 3;

@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: stg_clickstream
+    description: "Cleaned and deduplicated website clickstream events"
+    columns:
+      - name: event_id
+        description: "Unique event identifier"
+        tests:
+          - unique
+          - not_null
+
+      - name: event_type
+        description: "Type of web interaction"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['page_view', 'product_view', 'search', 'add_to_cart',
+                       'remove_from_cart', 'checkout_start', 'checkout_complete']
+
+      - name: device_type
+        tests:
+          - accepted_values:
+              values: ['desktop', 'mobile', 'tablet']
+
+  - name: stg_app_events
+    description: "Cleaned and deduplicated mobile app events"
+    columns:
+      - name: event_id
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "Always present — app requires login"
+        tests:
+          - not_null
+
+      - name: event_name
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['screen_view', 'app_open', 'button_click',
+                       'feature_used', 'notification_tap', 'app_crash']
+
+  - name: stg_support
+    description: "Cleaned and deduplicated support interactions"
+    columns:
+      - name: ticket_id
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        tests:
+          - not_null
+
+      - name: sentiment_score
+        description: "Ranges from -1.0 (negative) to 1.0 (positive)"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: -1.0
+              max_value: 1.0
+
+      - name: priority
+        tests:
+          - accepted_values:
+              values: ['low', 'medium', 'high', 'critical']
+
+  - name: stg_transactions
+    description: "Cleaned and deduplicated sales transactions"
+    columns:
+      - name: transaction_id
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        tests:
+          - not_null
+
+      - name: transaction_type
+        tests:
+          - accepted_values:
+              values: ['purchase', 'refund', 'exchange']
+
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['completed', 'pending', 'failed']

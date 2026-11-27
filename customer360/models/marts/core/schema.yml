@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: "Customer dimension — one row per customer with cross-source attributes"
+    columns:
+      - name: customer_key
+        description: "Surrogate key (MD5 hash of customer_id)"
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_interactions
+    description: "Unified fact table of all web and app interactions"
+    columns:
+      - name: interaction_key
+        tests:
+          - unique
+          - not_null
+
+      - name: platform
+        tests:
+          - accepted_values:
+              values: ['web', 'mobile_app']
+
+  - name: fct_transactions
+    description: "Transaction fact table with customer dimension join"
+    columns:
+      - name: transaction_key
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_key
+        description: "FK to dim_customer"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_key

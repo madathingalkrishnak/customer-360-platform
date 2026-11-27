@@ -1,0 +1,12 @@
+-- A virtual warehouse is Snowflake's compute engine.
+-- Unlike Redshift where compute is tied to storage nodes,
+-- Snowflake lets you spin warehouses up and down independently.
+-- This is a key architectural difference to mention in interviews.
+
+USE ROLE ACCOUNTADMIN;
+
+CREATE WAREHOUSE IF NOT EXISTS C360_WH
+  WAREHOUSE_SIZE = 'X-SMALL'    -- Smallest size, fine for development
+  AUTO_SUSPEND = 300             -- Suspend after 5 min of inactivity (saves credits)
+  AUTO_RESUME = TRUE             -- Auto-starts when a query hits it
+  INITIALLY_SUSPENDED = TRUE;    -- Don't start billing until first query

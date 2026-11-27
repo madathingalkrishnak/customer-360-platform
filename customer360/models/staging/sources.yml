@@ -1,0 +1,50 @@
+version: 2
+
+sources:
+  - name: raw_clickstream
+    database: RAW_CUSTOMER360
+    schema: PUBLIC
+    tables:
+      - name: raw_events
+        identifier: '"CLICKSTREAM.RAW_EVENTS"'   # Quoted because of the dot in the name
+        description: "Raw clickstream events from Kafka via Snowpipe Streaming"
+        loaded_at_field: "RECORD_METADATA:CreateTime::TIMESTAMP_NTZ(3)"
+        freshness:
+          warn_after: {count: 1, period: hour}
+          error_after: {count: 4, period: hour}
+
+  - name: raw_app_events
+    database: RAW_CUSTOMER360
+    schema: PUBLIC
+    tables:
+      - name: raw_events
+        identifier: '"APP_EVENTS.RAW_EVENTS"'
+        description: "Raw mobile app events from Kafka via Snowpipe Streaming"
+        loaded_at_field: "RECORD_METADATA:CreateTime::TIMESTAMP_NTZ(3)"
+        freshness:
+          warn_after: {count: 1, period: hour}
+          error_after: {count: 4, period: hour}
+
+  - name: raw_support
+    database: RAW_CUSTOMER360
+    schema: PUBLIC
+    tables:
+      - name: raw_events
+        identifier: '"SUPPORT.RAW_EVENTS"'
+        description: "Raw customer support interactions from Kafka via Snowpipe Streaming"
+        loaded_at_field: "RECORD_METADATA:CreateTime::TIMESTAMP_NTZ(3)"
+        freshness:
+          warn_after: {count: 2, period: hour}
+          error_after: {count: 8, period: hour}
+
+  - name: raw_transactions
+    database: RAW_CUSTOMER360
+    schema: PUBLIC
+    tables:
+      - name: raw_events
+        identifier: '"TRANSACTIONS.RAW_EVENTS"'
+        description: "Raw sales transactions from Kafka via Snowpipe Streaming"
+        loaded_at_field: "RECORD_METADATA:CreateTime::TIMESTAMP_NTZ(3)"
+        freshness:
+          warn_after: {count: 1, period: hour}
+          error_after: {count: 4, period: hour}
